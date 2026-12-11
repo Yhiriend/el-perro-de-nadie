@@ -67,12 +67,7 @@
 <header>
   <h1>El perro de Nadie · Biblia de producción (miniserie narrada con IA)</h1>
   <span class="sp"></span>
-  <label>Formato
-    <select id="ar">
-      <option value="h">16:9 horizontal (YouTube / TV)</option>
-      <option value="v">9:16 vertical (TikTok / Reels / Shorts)</option>
-    </select>
-  </label>
+  <span class="tag d" style="background:#8a6a45">Formato: 9:16 vertical (celular)</span>
   <span class="progress" id="progress"></span>
 </header>
 <nav id="nav"></nav>
@@ -139,7 +134,7 @@ const STYLE = 'photorealistic cinematic film still, shot on ARRI Alexa 35 with C
 
 const AR = {
   h:{img:'16:9 horizontal (1920x1080)', comp:'Compose for a horizontal widescreen frame.', vid:'16:9'},
-  v:{img:'9:16 vertical (1080x1920)', comp:'Compose for a vertical frame: keep the main subject centered and the important action in the middle third.', vid:'9:16'}
+  v:{img:'9:16 vertical (1080x1920)', comp:'Compose for a vertical 9:16 phone screen: keep the main subject centered, faces and key action in the middle of the frame, away from the top 15% and the bottom 20% where phone app buttons and captions appear. With two subjects, place them close together or one in front of the other in depth, never at the far edges. Use the height of the frame (sky, walls, water, ceiling) instead of the width.', vid:'9:16 vertical'}
 };
 
 /* ============================================================
@@ -243,7 +238,7 @@ window.EPS = [];
 /* ============================================================
    MOTOR: construye los prompts
    ============================================================ */
-let ar = localStorage.getItem('pdn-ar') || 'h';
+const ar = 'v';
 const done = JSON.parse(localStorage.getItem('pdn-done') || '{}');
 
 function lock(k, ep, sh){
@@ -364,12 +359,12 @@ function renderRefs(){
     }[k]||'';
     h += `<div class="card"><h4 style="margin-top:0">${esc(c.name)} <span class="tag">${esc(c.ref)}</span></h4><div style="font-size:13px;color:var(--muted)">${esc(c.es)}</div>${promptBox('img','Gemini · hoja de referencia', sheet + extra)}</div>`;
   });
-  h += `</div><h3>Plantilla para una pose concreta</h3><div class="card">Cuando necesites una imagen que no esté en la lista de planos, usa esta plantilla y adjunta las hojas de los personajes y el lugar.${promptBox('img','Plantilla de pose', `ATTACHED REFERENCES: Image 1 = [character sheet], Image 2 = [location plate].\nKeep the character exactly as in the reference (same face, age, body, hair, clothing, colors) and the place exactly as in its plate.\nCreate ONE photorealistic cinematic film still in [16:9 / 9:16] format.\nSHOT: [close-up / medium shot / full shot], camera at [eye level / dog eye level 0.5 m / high angle], [35/50/85] mm lens.\nPOSE AND ACTION: [describe exactly the body position, hands, gaze direction and expression].\nLIGHT: [time of day and light source].\nLOOK: ${STYLE}.\nAVOID: text, watermarks, extra people, extra fingers.`)}</div>`;
+  h += `</div><h3>Plantilla para una pose concreta</h3><div class="card">Cuando necesites una imagen que no esté en la lista de planos, usa esta plantilla y adjunta las hojas de los personajes y el lugar.${promptBox('img','Plantilla de pose', `ATTACHED REFERENCES: Image 1 = [character sheet], Image 2 = [location plate].\nKeep the character exactly as in the reference (same face, age, body, hair, clothing, colors) and the place exactly as in its plate.\nCreate ONE photorealistic cinematic film still in 9:16 vertical (1080x1920) format. Keep faces and action centered, away from the top 15% and bottom 20% of the frame.\nSHOT: [close-up / medium shot / full shot], camera at [eye level / dog eye level 0.5 m / high angle], [35/50/85] mm lens.\nPOSE AND ACTION: [describe exactly the body position, hands, gaze direction and expression].\nLIGHT: [time of day and light source].\nLOOK: ${STYLE}.\nAVOID: text, watermarks, extra people, extra fingers.`)}</div>`;
   return h;
 }
 
 function renderLocs(){
-  let h = `<h2>Lugares</h2><p class="lead">Placas de referencia de cada lugar, vacías y de día. Genéralas en el formato que vas a usar. Las versiones de noche, lluvia o creciente se piden en cada image-key adjuntando esta placa. La descripción completa de cada lugar está en <code>04_lugares.md</code>.</p><div class="ref-grid">`;
+  let h = `<h2>Lugares</h2><p class="lead">Placas de referencia de cada lugar, vacías y de día, en vertical 9:16. Las versiones de noche, lluvia o creciente se piden en cada image-key adjuntando esta placa. La descripción completa de cada lugar está en <code>04_lugares.md</code>.</p><div class="ref-grid">`;
   Object.entries(LOCS).forEach(([k,l])=>{
     const p = `Create a LOCATION REFERENCE PLATE for a film production: ${l.base}.\nEmpty of people (only stray dogs allowed outdoors), wide establishing view at eye level, 24mm lens, soft daylight in the late morning, ${AR[ar].img} format.\nLOOK: ${STYLE}.\nAVOID: text other than the painted shop name, watermarks, modern cars, visible brands.`;
     h += `<div class="card"><h4 style="margin-top:0">${k} · ${esc(l.name)} <span class="tag k">${esc(l.ref)}</span></h4><div style="font-size:13px;color:var(--muted)">${esc(l.es)}</div>${promptBox('img','Gemini · placa de lugar', p)}</div>`;
@@ -417,9 +412,8 @@ document.addEventListener('change', e=>{
     localStorage.setItem('pdn-done', JSON.stringify(done)); e.target.closest('.shot').classList.toggle('done', e.target.checked);
     let all=0,d=0; EPS.forEach(ep=>ep.scenes.forEach(sc=>sc.shots.forEach(s=>{all++; if(done[s.id]) d++;})));
     document.getElementById('progress').textContent = `${d}/${all} planos hechos`; }
-  if(e.target.id==='ar'){ ar = e.target.value; localStorage.setItem('pdn-ar', ar); draw(); }
 });
-window.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('ar').value = ar; draw(); });
+window.addEventListener('DOMContentLoaded', draw);
 </script>
 
 <!-- ============================================================ CÓMO USAR -->
@@ -429,7 +423,7 @@ window.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('ar').
   <h3>Flujo de trabajo</h3>
   <ol>
     <li><b>Hojas de referencia (una sola vez).</b> En la pestaña <i>Personajes</i>, genera en Gemini la hoja de cada personaje y de la canoa. Genera varias, elige la mejor y guárdala con el nombre que indica la etiqueta (por ejemplo, <code>Aurelio character sheet.png</code>). Haz también las variantes de vestuario que se listan debajo.</li>
-    <li><b>Placas de lugares (una sola vez).</b> En la pestaña <i>Lugares</i>, genera cada lugar vacío y de día con el formato que vayas a usar.</li>
+    <li><b>Placas de lugares (una sola vez).</b> En la pestaña <i>Lugares</i>, genera cada lugar vacío y de día, en vertical 9:16.</li>
     <li><b>Image-key de cada plano.</b> En Gemini, adjunta las referencias en el orden que indica el plano (personajes primero, lugar al final) y pega el prompt ①. Revisa la cara, el vestuario, el ojo de Nadie y la luz. Si algo falla, pide la corrección en el mismo chat ("keep everything, but…") en vez de empezar de cero.</li>
     <li><b>Video.</b> En tu IA de video (Veo, Kling, Runway, Hailuo…), usa el modo <i>imagen a video / primer fotograma</i>, adjunta la image-key y pega el prompt ②. Genera 2 o 3 versiones y quédate con la mejor.</li>
     <li><b>Narración.</b> Abre en cada episodio el <i>Guion de narración</i> y graba toda la voz en off de una vez con la misma voz (con TTS como ElevenLabs o con un locutor).</li>
@@ -439,7 +433,8 @@ window.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('ar').
   <h3>Sobre los prompts</h3>
   <ul>
     <li>Están en <b>inglés</b> porque los modelos de imagen y video lo siguen con más precisión. Los <b>diálogos van en español</b>, textuales del libro, con acento costeño.</li>
-    <li>El selector <b>Formato</b> de arriba cambia todos los prompts entre 16:9 y 9:16. Elige uno antes de empezar y no lo cambies a mitad de la serie.</li>
+    <li>Todos los prompts de image-key, de video y de lugares piden <b>9:16 vertical</b>. Solo las hojas de personajes se generan en horizontal, porque las seis vistas caben mejor así; son referencias y no salen en la serie.</li>
+    <li>Si tu herramienta de video tiene un ajuste de formato, ponlo en 9:16 además de escribirlo en el prompt.</li>
     <li>El prompt de video pide 8 segundos porque es la duración nativa de Veo. Si tu herramienta genera clips de 5 o 10 segundos, usa el más cercano y recorta en el montaje a la duración del plano.</li>
     <li>Los prompts de video dicen <i>No music. No narrator voice.</i> La música y el narrador se ponen en el montaje para controlar el ritmo. El sonido ambiente (lluvia, radio, motos) sí lo genera la IA.</li>
     <li>Si tu herramienta de video no genera voz, borra el bloque DIALOGUE del prompt y dobla los diálogos aparte con la voz de cada personaje.</li>
@@ -462,11 +457,23 @@ window.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('ar').
   <table>
     <tr><th>Elemento</th><th>Decisión</th></tr>
     <tr><td>Episodios</td><td>7, uno por capítulo. Entre 2 y 3:30 min cada uno: unos 18 min de planos (212 en total), más cabeceras, "Anteriormente" y créditos, para alrededor de 20 min.</td></tr>
-    <tr><td>Imagen</td><td>16:9 a 1920×1080 para YouTube, o 9:16 a 1080×1920 para redes. 24 fps. Elige uno con el selector de arriba.</td></tr>
+    <tr><td>Imagen</td><td>Vertical 9:16, 1080×1920, 24 fps. Para TikTok, Reels y Shorts.</td></tr>
     <tr><td>Estructura del episodio</td><td>Del episodio 2 en adelante, un "Anteriormente" de 10-15 s con 3-4 planos ya generados del episodio anterior. Luego un gancho de 1-2 planos, la cabecera <i>El perro de Nadie</i> (5 s), las escenas y un cierre con fundido a negro. Los créditos van sobre negro (5 s).</td></tr>
     <tr><td>Narrador</td><td>Voz femenina mayor, costeña, cálida y pausada, como alguien que cuenta algo que vio (sugerencia: la propia Prisca, años después, sin que se diga nunca). Habla en pasado, sin dramatizar. La alternativa es un narrador masculino neutro.</td></tr>
     <tr><td>Diálogos</td><td>Textuales del libro, en español costeño. Por regla, cada réplica tiene su propio plano. Los intercambios muy cortos (dos frases seguidas) van en un plano a dos.</td></tr>
     <tr><td>Música</td><td>Va en el montaje, nunca en la IA. Guitarra sola y gaita suave, con mucho silencio. Nada de vallenato alegre. Un motivo de tres notas para el "tun, tun, tun" de la cola.</td></tr>
+  </table>
+
+  <h3>Composición vertical (9:16)</h3>
+  <table>
+    <tr><th>Regla</th><th>Cómo aplicarla</th></tr>
+    <tr><td>Zonas seguras</td><td>En el celular, la aplicación tapa arriba el 15 % (nombre, buscador) y abajo el 20 % (texto, botones a la derecha). Las caras, los ojos de Nadie y las acciones clave van en el centro.</td></tr>
+    <tr><td>Más cerca que en horizontal</td><td>En una pantalla de celular un plano general pierde detalle. Usa planos medios y primeros planos con más frecuencia; los generales, solo para ubicar.</td></tr>
+    <tr><td>Usa la altura</td><td>El cuadro vertical cuenta hacia arriba y hacia abajo: el cielo sobre el pueblo, la torre de la iglesia, el agua que sube por la pared, Aurelio de pie y Nadie a sus pies en el mismo cuadro.</td></tr>
+    <tr><td>Dos personajes</td><td>No los pongas en los bordes izquierdo y derecho: quedan cortados. Júntalos, o ponlos uno delante del otro en profundidad, o usa un plano sobre el hombro.</td></tr>
+    <tr><td>Nadie y Aurelio juntos</td><td>El vertical les sirve: el hombre arriba y el perro abajo, con la diferencia de altura dentro del cuadro. Úsalo en el umbral y en el atrio.</td></tr>
+    <tr><td>Movimientos</td><td>Los tilts (arriba y abajo) y los travellings in/out rinden más que los paneos laterales, que en vertical recorren poco espacio.</td></tr>
+    <tr><td>Subtítulos</td><td>En redes mucha gente ve sin sonido. Subtitula diálogos y narración en el montaje, en el tercio inferior pero por encima de la zona tapada.</td></tr>
   </table>
 
   <h3>Duración de los planos</h3>

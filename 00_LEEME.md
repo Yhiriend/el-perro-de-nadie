@@ -9,7 +9,9 @@ Proyecto de escritura: una historia corta, triste y luminosa, sobre un hombre qu
 | 1 | [01_estudio.md](01_estudio.md) | Investigación: las historias tristes mejor valoradas sobre personas, animales, espíritus y muerte |
 | 2 | [02_analisis.md](02_analisis.md) | Qué hace que esas historias funcionen y qué tomamos (y qué evitamos) |
 | 3 | [03_resumen.md](03_resumen.md) | Sinopsis, personajes, escenario, reglas del mundo, estructura y temas de nuestra historia |
-| 4 | [capitulos/](capitulos/) | Los 7 capítulos de la historia |
+| 4 | [04_lugares.md](04_lugares.md) | Guía de lugares: cómo se ven San Bernardo del Remanso, la barbería, el malecón, el río y los demás escenarios |
+| 5 | [produccion/index.html](produccion/index.html) | Biblia de producción de la miniserie con IA: guía técnica, prompts de personajes y lugares, y la lista de planos con prompts de imagen (Gemini) y de video |
+| 6 | [capitulos/](capitulos/) | Los 7 capítulos de la historia |
 
 ## Capítulos
 

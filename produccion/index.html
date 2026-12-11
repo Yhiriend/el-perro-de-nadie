@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El perro de Nadie · Biblia de producción</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2b2621; --muted:#6f655a; --line:#e2d8c6;
+    --mud:#8a6a45; --mud-soft:#efe4d2; --red:#a4412f; --green:#3f6b57; --blue:#2f5675;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{position:sticky;top:0;z-index:20;background:#2b2621;color:#f6f1e7;padding:10px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.2px}
+  header .sp{flex:1}
+  header label{font-size:13px;color:#d9cdb8}
+  header select{font:inherit;font-size:13px;padding:3px 6px;border-radius:6px;border:0}
+  nav{position:sticky;top:44px;z-index:19;background:var(--paper);border-bottom:1px solid var(--line);padding:8px 20px;display:flex;gap:6px;flex-wrap:wrap}
+  nav button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+  nav button.on{background:var(--mud);border-color:var(--mud);color:#fff}
+  main{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+  section{display:none} section.on{display:block}
+  h2{font-size:24px;margin:0 0 6px} h3{font-size:18px;margin:28px 0 8px} h4{margin:18px 0 6px;font-size:15px}
+  p.lead{color:var(--muted);margin-top:0;max-width:820px}
+  table{border-collapse:collapse;width:100%;background:var(--paper);margin:8px 0 16px;font-size:14px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:var(--mud-soft);font-weight:600}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+  .ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:12px}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--mud-soft);color:var(--mud);margin:0 4px 4px 0;white-space:nowrap}
+  .tag.k{background:#e5eef3;color:var(--blue)} .tag.x{background:#efe7f3;color:#6b3f7a} .tag.d{background:#2b2621;color:#fff}
+  .prompt{position:relative;margin:8px 0}
+  .prompt .lbl{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:3px;display:flex;justify-content:space-between;align-items:center}
+  .prompt pre{white-space:pre-wrap;word-wrap:break-word;font-family:var(--mono);font-size:12.5px;line-height:1.5;background:#faf6ee;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0;max-height:none}
+  .prompt.img pre{border-left:4px solid var(--green)} .prompt.vid pre{border-left:4px solid var(--blue)}
+  button.copy{font:inherit;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 9px;cursor:pointer}
+  button.copy.ok{background:var(--green);color:#fff;border-color:var(--green)}
+  .shot{background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:12px 0;overflow:hidden}
+  .shot.done{opacity:.55}
+  .shot-h{display:flex;gap:10px;align-items:center;padding:10px 14px;background:#fbf7ef;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .shot-h .id{font-family:var(--mono);font-weight:700;font-size:14px}
+  .shot-h .dur{font-family:var(--mono);background:#2b2621;color:#fff;border-radius:6px;padding:1px 8px;font-size:13px}
+  .shot-h .sp{flex:1}
+  .shot-h label{font-size:13px;color:var(--muted);cursor:pointer}
+  .shot-b{padding:10px 14px}
+  .tech{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;font-size:13px;margin-bottom:8px}
+  .tech div b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600}
+  .vo{border-left:3px solid var(--mud);padding:4px 10px;margin:8px 0;font-style:italic;background:#fbf5ea}
+  .dl{border-left:3px solid var(--red);padding:4px 10px;margin:8px 0;background:#fcf1ee}
+  .dl b{font-style:normal}
+  .scene-h{margin:30px 0 4px;padding:8px 12px;background:var(--mud);color:#fff;border-radius:8px;font-weight:600}
+  .scene-h small{font-weight:400;opacity:.85;margin-left:8px}
+  details.p{margin-top:6px} details.p summary{cursor:pointer;font-size:13px;color:var(--muted)}
+  .ep-meta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+  .warn{background:#fff4e5;border:1px solid #f0c98a;border-radius:8px;padding:10px 14px;margin:10px 0}
+  ol li,ul li{margin:3px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:760px){.two{grid-template-columns:1fr}.ref-grid{grid-template-columns:1fr}}
+  .script-line{display:flex;gap:10px;padding:4px 0;border-bottom:1px dashed var(--line)}
+  .script-line code{font-family:var(--mono);color:var(--muted);min-width:46px}
+  .progress{font-size:13px;color:#d9cdb8}
+</style>
+</head>
+<body>
+<header>
+  <h1>El perro de Nadie · Biblia de producción (miniserie narrada con IA)</h1>
+  <span class="sp"></span>
+  <label>Formato
+    <select id="ar">
+      <option value="h">16:9 horizontal (YouTube / TV)</option>
+      <option value="v">9:16 vertical (TikTok / Reels / Shorts)</option>
+    </select>
+  </label>
+  <span class="progress" id="progress"></span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+/* ============================================================
+   DICCIONARIOS TÉCNICOS  (español para leer · inglés para el prompt)
+   ============================================================ */
+const T = {
+  PG:['Plano general','wide establishing shot'],
+  PE:['Plano entero','full shot, whole body visible'],
+  PA:['Plano americano','medium-wide shot, framed from the knees up'],
+  PM:['Plano medio','medium shot, framed from the waist up'],
+  PMC:['Plano medio corto','medium close-up, framed from the chest up'],
+  PP:['Primer plano','close-up on the face'],
+  PPP:['Primerísimo primer plano','extreme close-up'],
+  PD:['Plano detalle (inserto)','insert detail shot'],
+  OTS:['Sobre el hombro','over-the-shoulder shot'],
+  DOS:['Plano a dos','two-shot with both subjects in frame'],
+  POV:['Plano subjetivo','point-of-view shot'],
+  CEN:['Cenital','top-down overhead shot']
+};
+const H = {
+  eye:['Altura de ojos (~1,60 m)','camera at standing eye level (about 1.6 m)'],
+  seat:['Altura sentado (~1,20 m)','camera at seated eye level (about 1.2 m)'],
+  chest:['Altura de pecho (~1,30 m)','camera at chest height (about 1.3 m)'],
+  dog:['Altura de perro (~0,50 m)','camera low at a dog\'s eye level (about 0.5 m from the ground)'],
+  ground:['A ras de suelo (~0,15 m)','camera almost on the ground (about 15 cm high)'],
+  low:['Contrapicado leve','camera slightly below the subject looking up'],
+  high:['Picado (~3 m)','high-angle camera about 3 m up looking down'],
+  top:['Cenital','camera directly overhead looking straight down'],
+  drone:['Dron (~40 m)','aerial drone view from about 40 m high']
+};
+const M = {
+  static:['Fija (trípode)','static locked-off camera, no camera movement'],
+  push:['Travelling in lento','very slow push-in toward the subject'],
+  pull:['Travelling out lento','very slow pull-back away from the subject'],
+  panL:['Paneo lento a la izquierda','slow pan to the left'],
+  panR:['Paneo lento a la derecha','slow pan to the right'],
+  tiltD:['Tilt hacia abajo','slow tilt down'],
+  tiltU:['Tilt hacia arriba','slow tilt up'],
+  track:['Travelling lateral','smooth lateral dolly move'],
+  follow:['Seguimiento','camera follows the subject at a steady distance'],
+  hand:['Cámara en mano sutil','subtle handheld camera with gentle breathing motion'],
+  handS:['Cámara en mano agitada','shaky handheld camera, urgent and chaotic'],
+  crane:['Grúa descendente','slow crane move descending toward the subject'],
+  craneU:['Grúa ascendente','slow crane move rising up and away'],
+  drone:['Dron avanzando','slow aerial glide forward'],
+  orbit:['Arco lento','slow arc around the subject'],
+  rack:['Fija con cambio de foco','static camera with a slow rack focus']
+};
+const X = {
+  corte:'Corte directo', match:'Corte por coincidencia (match cut)', dis:'Disolvencia (1 s)',
+  disL:'Disolvencia lenta (2 s)', fn:'Fundido a negro', fb:'Fundido a blanco',
+  J:'J-cut: el audio del plano siguiente entra 1 s antes', L:'L-cut: el audio de este plano sigue sobre el siguiente',
+  snd:'Corte en seco sobre un sonido', titulo:'Corte a la cabecera del episodio'
+};
+
+/* ============================================================
+   ESTILO GLOBAL
+   ============================================================ */
+const STYLE = 'photorealistic cinematic film still, shot on ARRI Alexa 35 with Cooke S4 prime lenses, natural motivated lighting, humid Caribbean atmosphere, sun-faded colors with a river-mud brown and ochre palette and accents of faded red and mint green, soft 35mm film grain, gentle halation, shallow depth of field, a small river town on the Sinú river in Córdoba, Colombia, present day but timeless, no visible brands';
+
+const AR = {
+  h:{img:'16:9 horizontal (1920x1080)', comp:'Compose for a horizontal widescreen frame.', vid:'16:9'},
+  v:{img:'9:16 vertical (1080x1920)', comp:'Compose for a vertical frame: keep the main subject centered and the important action in the middle third.', vid:'9:16'}
+};
+
+/* ============================================================
+   PERSONAJES
+   ============================================================ */
+const CHARS = {
+  A:{name:'Aurelio Mendoza', ref:'Aurelio character sheet',
+    es:'67 años, barbero viudo. Seco, metódico, irónico. Corazón enfermo.',
+    base:'Aurelio Mendoza, a 67-year-old Colombian Caribbean barber, mestizo, deeply sun-tanned weathered skin, lean wiry build, slightly stooped shoulders, short gray hair combed back with a side part, thick neatly trimmed gray mustache, deep-set tired dark brown eyes, furrowed brow, large veined hands',
+    wear:'wearing a short-sleeved pale blue cotton button-up shirt with a single chest pocket on the left side, tucked into charcoal gray trousers, brown leather belt, worn black leather shoes',
+    voice:'Aurelio (67, gravelly, dry, low, tired male voice)'},
+  N:{name:'Nadie', ref:'Nadie character sheet',
+    es:'Perro criollo mediano, color de barro, tuerto del ojo izquierdo. Silencioso, terco.',
+    base:'Nadie, a medium-sized Colombian mixed-breed street dog (about 18 kg), short smooth coat the exact color of river mud (muddy ochre-brown, darker along the back, paler on the chest and belly), upright pointed ears with a small old nick on the right ear, long thin tail, lean body. His LEFT eye is missing: the left eyelid is sealed shut by an old healed scar (when he faces the camera the closed eye is on the RIGHT side of the image); his right eye is amber-brown and expressive',
+    voice:''},
+  I:{name:'Inés', ref:'Inés character sheet',
+    es:'Esposa muerta de Aurelio. Aparece en recuerdos y en la otra orilla.',
+    base:'Inés, a Colombian Caribbean woman about 58 years old, warm brown skin, round kind face with laugh lines, gray hair gathered in a low bun, small gold stud earrings, wearing a white cotton dress with small yellow flowers',
+    voice:''},
+  P:{name:'Doña Prisca', ref:'Prisca character sheet',
+    es:'Vecina, vende bollos de mazorca. Cree en todo. La voz del mito.',
+    base:'Doña Prisca, a 75-year-old Afro-Colombian Caribbean street vendor, dark skin, short and stout, wide smile with a few missing teeth, lively eyes, gray hair wrapped in a bright orange and fuchsia headscarf, gold hoop earrings, wearing a simple pink blouse, a loose flower-print skirt and a white apron',
+    voice:'Doña Prisca (75, raspy, warm, amused old woman\'s voice)'},
+  W:{name:'Wilmer', ref:'Wilmer character sheet',
+    es:'Veterinario joven, cliente de la barbería. La voz de lo práctico.',
+    base:'Wilmer, a 27-year-old Colombian veterinarian, mestizo, slim, short black hair with a low fade, light stubble, open friendly face',
+    wear:'wearing a light gray polo shirt and jeans',
+    voice:'Wilmer (27, young, gentle, friendly male voice)'},
+  S:{name:'La Señora del río', ref:'Señora del río character sheet',
+    es:'Mujer de blanco en canoa. No es cruel ni amable: es exacta. Nunca se le ve bien la cara.',
+    base:'La Señora del río, an ageless woman sitting perfectly upright, long plain white cotton dress that stays completely dry, long dark hair falling loose, her face always softened inside a gentle glow of her own white light so her features can never be seen clearly, wide work-worn hands with slightly crooked fingers resting still on her knees',
+    voice:'the Señora del río (calm, ageless, exact female voice, like someone reading a list, with a faint echo)'},
+  K:{name:'La canoa', ref:'Canoe prop sheet',
+    es:'Accesorio: canoa de una sola pieza, sin remo, sin farol, sin motor.',
+    base:'an old dugout canoe carved from a single dark tree trunk, smooth worn wood, no oars, no lantern, no motor',
+    voice:''},
+  J:{name:'Profesor Jaramillo', ref:'Jaramillo character sheet',
+    es:'Cliente de siempre. Le trae pan a Nadie los sábados.',
+    base:'Profesor Jaramillo, a 72-year-old thin Colombian man, light brown skin, round wire glasses, white guayabera shirt, beige trousers, a straw Panama hat',
+    voice:'Profesor Jaramillo (72, soft, educated voice)'},
+  O:{name:'Don Ovidio', ref:'Ovidio character sheet',
+    es:'Dueño de la ferretería. Dice que un perro en la puerta trae suerte.',
+    base:'Don Ovidio, a 63-year-old heavyset Colombian hardware store owner, bald, tanned, gray stubble, khaki work shirt with rolled sleeves, a traditional Colombian sombrero vueltiao hat',
+    voice:'Don Ovidio (63, booming, cheerful voice)'},
+  E:{name:'Enfermera', ref:'Nurse character sheet',
+    es:'Enfermera joven del hospital San Jerónimo.',
+    base:'a 25-year-old Colombian nurse, light brown skin, dark hair in a tight bun, white nurse uniform, kind tired eyes',
+    voice:'the nurse (25, young, kind, professional female voice)'},
+  MW:{name:'Mamá de Wilmer', ref:'Wilmer\'s mother sheet',
+    es:'Alumbra con el celular mientras Wilmer entablilla al perro.',
+    base:'Wilmer\'s mother, a 55-year-old Colombian woman, plump, short curly dark hair, wearing a faded housedress',
+    voice:''}
+};
+
+/* ============================================================
+   LUGARES
+   ============================================================ */
+const LOCS = {
+  L1:{name:'Calle y fachada de El Buen Corte', ref:'Barbershop street location plate',
+    es:'La calle que baja al río, la fachada de la barbería y, enfrente, el puesto de bollos de Prisca.',
+    base:'a narrow cracked-concrete street in a small Colombian Caribbean river town sloping gently down toward the river; on one side a small old barbershop with a white facade, dark green wainscot, double wooden doors, a wide tin roof eave casting shade over a high concrete sidewalk, the hand-painted name "El Buen Corte" above the door in faded red letters with black shadow, an old tin barber pole that no longer spins, a water tap with a coiled green garden hose by the door; across the street a small folding table with an oilcloth for selling corn bollos under a faded beach umbrella; one-story sun-faded houses in mint green, pink and sky blue, wooden electric poles with tangled cables, deep gutters on both sides'},
+  L2:{name:'Interior de la barbería', ref:'Barbershop interior location plate',
+    es:'Local de 4 × 6 m de los años setenta.',
+    base:'the interior of a small 1970s Colombian barbershop, about 4 by 6 meters, black and white cement checkerboard tiles worn where people walk, two old chrome hydraulic barber chairs with cracked red leather (the second chair covered with a white sheet), a large wall mirror with dark stained corners, a dark wooden dresser with two drawers, glass jars with combs in blue disinfectant, talc and cheap lotion bottles, a small old radio, a slow ceiling fan, an outdated hardware-store calendar, a small Sacred Heart print, a black and white photo of an old barber in the same chair, a wooden waiting bench with old newspapers, double wooden doors open to the bright street, a back door to the house'},
+  L3:{name:'Casa de Aurelio y patio', ref:'Aurelio house and patio location plate',
+    es:'Patio detrás de la barbería, con el plato de peltre, la pila, el alero y el solar al fondo.',
+    base:'the back patio of a humble one-story house in a Colombian Caribbean river town: packed earth floor with a few flagstones, a tin roof eave, a concrete washing basin (pila), a clothesline with two shirts, plants growing in old biscuit tins, a white enamel tin dish with a blue rim lying on the ground by the wall, a wooden gate to a back alley, and at the back a dark overgrown yard with a guava tree and a lime tree, a wire fence and the sense of the river beyond; inside the house glimpses of a wicker rocking chair, an old cabinet with unused crockery and faded floral curtains'},
+  L4:{name:'Malecón y palo de mango', ref:'Riverfront and mango tree location plate',
+    es:'Camino de tierra frente al Sinú con el mango enorme y la raíz de Inés.',
+    base:'an earthen riverside walkway (malecón) about three meters wide above a wide slow brown river, trampled grass, a few broken concrete benches, wooden canoes lying upside down on the bank, and one enormous old mango tree with a thick dark trunk and a round dense crown giving deep shade; one big smooth root rises out of the ground like a natural bench at the foot of the tree; the far bank is a low line of pastures, bamboo and a few ceiba trees; white herons at the water\'s edge'},
+  L5:{name:'Iglesia y atrio', ref:'Church and atrium location plate',
+    es:'Iglesia blanca de una nave en la esquina, con atrio elevado y andén alto.',
+    base:'a simple white single-nave Catholic church on a street corner of a Colombian Caribbean river town, a low bell tower with the bronze bell visible, a green wooden door, an iron cross on top, a raised concrete atrium with four steps and a low surrounding wall, and a very high sidewalk more than half a meter above the street, an electric pole at the corner'},
+  L6:{name:'Sala-consultorio de Wilmer', ref:'Wilmer home clinic location plate',
+    es:'La sala de la casa de la mamá de Wilmer usada como consultorio.',
+    base:'the living room of a modest Colombian Caribbean house used as a small veterinary clinic: shiny ceramic floor tiles, a sofa covered in clear plastic, a crooked framed university diploma, a cabinet with medicine bottles, a dining table covered with a plastic sheet as an exam table, a television on in the background, a single bulb light'},
+  L7:{name:'Hospital San Jerónimo de Montería', ref:'Hospital ward location plate',
+    es:'Sala de hospital con seis camas, cortinas azules y luz fluorescente.',
+    base:'a public hospital ward in Montería, Colombia: six metal beds separated by blue curtains, walls painted pale green up to half height and white above, flat fluorescent tube lights (one with a dead fly inside), a dripping air conditioner over a plastic bucket, a heart monitor, IV stands, a window to a noisy street with motorbike taxis'},
+  L8:{name:'La otra orilla', ref:'The other shore location plate',
+    es:'La misma composición del malecón, pero limpia y luminosa: arena clara, mango más grande, sin pueblo.',
+    base:'a dreamlike riverbank seen as the same composition as the town riverfront but clean and luminous: a beach of pale fine sand, a mirror-still river, soft white diffuse light with no visible sun, thin morning mist lifting, and an enormous mango tree identical to the town one but larger and in full leaf, with a wide smooth root in the shade; no buildings, no people'},
+  L9:{name:'Pueblo y parque (panorámica)', ref:'Town aerial and park location plate',
+    es:'Vista del pueblo junto al río; el parque con almendros donde duermen los perros y para el bus.',
+    base:'a small Colombian Caribbean river town of a few blocks beside the wide brown Sinú river: tin and clay-tile roofs, a white church with a low bell tower, a square park with almond trees, concrete benches, a corner shop with plastic tables and motorbike taxis waiting, street dogs sleeping in the shade, streets that all slope down to an earthen riverfront with a huge mango tree'}
+};
+
+/* ============================================================
+   EPISODIOS (se cargan desde data/ep*.js)
+   ============================================================ */
+window.EPS = [];
+</script>
+<script src="data/ep1.js"></script>
+<script src="data/ep2.js"></script>
+<script src="data/ep3.js"></script>
+<script src="data/ep4.js"></script>
+<script src="data/ep5.js"></script>
+<script src="data/ep6.js"></script>
+<script src="data/ep7.js"></script>
+<script>
+/* ============================================================
+   MOTOR: construye los prompts
+   ============================================================ */
+let ar = localStorage.getItem('pdn-ar') || 'h';
+const done = JSON.parse(localStorage.getItem('pdn-done') || '{}');
+
+function lock(k, ep, sh){
+  const c = CHARS[k]; if(!c) return '';
+  const st = (sh.st && sh.st[k] !== undefined) ? sh.st[k] : (ep.st && ep.st[k]) || '';
+  if(st.startsWith('!')) return st.slice(1);
+  let s = c.base;
+  if(c.wear && !/wearing/.test(st)) s += ', ' + c.wear;
+  if(st) s += '; ' + st;
+  return s;
+}
+
+function refList(sh){
+  return (sh.r||[]).map((k,i)=>`Image ${i+1} = ${(CHARS[k]||LOCS[k]).ref}`);
+}
+
+function imgPrompt(ep, sh){
+  const refs = refList(sh);
+  const chars = (sh.r||[]).filter(k=>CHARS[k]);
+  const locs = (sh.r||[]).filter(k=>LOCS[k]);
+  const lens = sh.l ? `${sh.l}mm lens` : '';
+  let p = '';
+  if(refs.length) p += `ATTACHED REFERENCES: ${refs.join('; ')}.\nKeep every character, prop and place exactly as in its reference image: same face, age, body, hair, clothing and colors, same architecture and layout.\n\n`;
+  p += `Create ONE ${STYLE.split(',')[0]} in ${AR[ar].img} format. This image is the FIRST FRAME of a video shot, so the pose must be the starting point of the action.\n`;
+  p += `${AR[ar].comp}\n\n`;
+  p += `SHOT: ${T[sh.t][1]}, ${H[sh.h][1]}${lens?', '+lens:''}.\n`;
+  p += `SCENE: ${sh.f}\n`;
+  if(locs.length) p += `PLACE: ${locs.map(k=>LOCS[k].base).join(' / ')}${sh.lv?'; '+sh.lv:''}.\n`;
+  if(chars.length) p += `CHARACTERS:\n${chars.map(k=>'- '+lock(k,ep,sh)+'.').join('\n')}\n`;
+  p += `\nLOOK: ${STYLE}. Color and light: ${sh.g || ep.grade}.\n`;
+  p += `AVOID: subtitles, captions, any text except painted shop signs, watermarks, borders, letterboxing, extra people${chars.includes('N') && !(sh.st&&sh.st.N&&sh.st.N.startsWith('!')) ? ', a dog with two open eyes, the missing eye on the wrong side' : ''}, extra fingers, modern logos.`;
+  return p;
+}
+
+function vidPrompt(ep, sh){
+  let p = `Image-to-video. Use the attached image as the exact FIRST FRAME. Keep the same characters, faces, clothing, light and place for the whole clip; no cuts.\n`;
+  p += `Aspect ratio ${AR[ar].vid}. Generate 8 seconds (the edit uses ${sh.d} s).\n\n`;
+  p += `CAMERA: ${M[sh.m][1]}${sh.mx?', '+sh.mx:''}.\n`;
+  p += `ACTION: ${sh.a}\n`;
+  if(sh.dl && sh.dl.length){
+    p += `DIALOGUE (spoken in Spanish with a Colombian Caribbean coastal "costeño" accent, natural lip-sync, no subtitles):\n`;
+    sh.dl.forEach(([k,line])=>{ p += `- ${(CHARS[k]&&CHARS[k].voice)||k} says: "${line}"\n`; });
+  } else {
+    p += `No one speaks.\n`;
+  }
+  p += `SOUND: ${sh.s || 'quiet natural ambience'}. No music. No narrator voice.\n`;
+  p += `STYLE: photorealistic, natural realistic motion, ${sh.g || ep.grade}.`;
+  if((sh.r||[]).includes('N') && !(sh.st&&sh.st.N&&sh.st.N.startsWith('!'))) p += `\nThe dog keeps his LEFT eye closed and scarred at all times; only his right eye is open.`;
+  return p;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt = s => { const m = Math.floor(s/60), r = Math.round(s%60); return `${m}:${String(r).padStart(2,'0')}`; };
+
+function promptBox(cls, label, text){
+  return `<div class="prompt ${cls}"><div class="lbl"><span>${label}</span><button class="copy" data-copy>Copiar</button></div><pre>${esc(text)}</pre></div>`;
+}
+
+function renderShot(ep, sh){
+  const refs = (sh.r||[]).map((k,i)=>`<span class="tag ${CHARS[k]?'':'k'}">${i+1}. ${esc((CHARS[k]||LOCS[k]).name)}</span>`).join('');
+  const dl = (sh.dl||[]).map(([k,l])=>`<div class="dl"><b>${esc(CHARS[k]?CHARS[k].name:k)}:</b> “${esc(l)}”</div>`).join('');
+  return `<div class="shot ${done[sh.id]?'done':''}" id="s-${sh.id}">
+    <div class="shot-h"><span class="id">${sh.id}</span><span class="dur">${sh.d} s</span>
+      <span class="tag d">${esc(T[sh.t][0])}</span><span class="tag">${esc(H[sh.h][0])}</span>
+      <span class="sp"></span><label><input type="checkbox" data-done="${sh.id}" ${done[sh.id]?'checked':''}> Hecho</label></div>
+    <div class="shot-b">
+      <div class="tech">
+        <div><b>Movimiento</b>${esc(M[sh.m][0])}</div>
+        <div><b>Lente</b>${sh.l?sh.l+' mm':'—'}</div>
+        <div><b>Transición de salida</b>${esc(X[sh.x]||sh.x)}</div>
+        <div><b>Qué pasa</b>${esc(sh.es||'')}</div>
+      </div>
+      ${sh.vo?`<div class="vo"><b style="font-style:normal">Narrador:</b> ${esc(sh.vo)}</div>`:''}
+      ${dl}
+      ${sh.n?`<div class="warn" style="margin:6px 0;padding:6px 10px;font-size:13px">${esc(sh.n)}</div>`:''}
+      <div style="font-size:13px;margin:6px 0 2px"><b>Adjuntar en Gemini, en este orden:</b> ${refs||'<span class="tag">sin referencias</span>'}</div>
+      ${promptBox('img','① Gemini · image-key (primer frame)', imgPrompt(ep, sh))}
+      ${promptBox('vid','② IA de video · adjuntar la image-key como primer frame', vidPrompt(ep, sh))}
+    </div></div>`;
+}
+
+function renderEp(ep){
+  let total = 0, shots = 0;
+  ep.scenes.forEach(sc=>sc.shots.forEach(s=>{total+=s.d;shots++;}));
+  let h = `<h2>Episodio ${ep.n} · ${esc(ep.title)}</h2><p class="lead">${esc(ep.logline)}</p>
+    <div class="ep-meta"><span class="tag d">Duración de planos: ${fmt(total)}</span><span class="tag">${shots} planos</span><span class="tag x">Capítulo ${ep.n} del libro</span></div>
+    <div class="card"><b>Look del episodio:</b> ${esc(ep.gradeEs)}<br><b>Continuidad:</b> ${esc(ep.cont)}<br><b>Montaje:</b> ${esc(ep.edit)}</div>
+    <details class="p"><summary>Guion de narración del episodio (para grabar la voz en off de una vez)</summary><div class="card">`;
+  ep.scenes.forEach(sc=>sc.shots.forEach(s=>{ if(s.vo) h += `<div class="script-line"><code>${s.id}</code><span>${esc(s.vo)}</span></div>`; }));
+  h += `</div></details>`;
+  ep.scenes.forEach(sc=>{
+    h += `<div class="scene-h">${esc(sc.id)} · ${esc(sc.title)}<small>${esc(sc.where)}</small></div>`;
+    sc.shots.forEach(s=>{ h += renderShot(ep, s); });
+  });
+  return h;
+}
+
+function renderRefs(){
+  let h = `<h2>Personajes y accesorios</h2>
+  <p class="lead">Genera primero estas hojas de referencia en Gemini (una por personaje), elige la mejor y guárdala con el nombre indicado. Esa imagen se adjunta después en cada image-key donde aparezca el personaje.</p>
+  <div class="warn"><b>Nadie es tuerto del ojo IZQUIERDO (su izquierdo).</b> Cuando mira a cámara, el ojo cerrado queda a la DERECHA de la imagen. Nunca voltees en espejo (flip) una imagen de Nadie: el ojo cambia de lado. Revisa esto en cada image-key antes de animarla.</div>
+  <div class="ref-grid">`;
+  Object.entries(CHARS).forEach(([k,c])=>{
+    const isDog = k==='N', isProp = k==='K';
+    const sheet = isDog
+      ? `Create a professional CHARACTER REFERENCE SHEET of a dog for an animated-film production, photorealistic, on a plain neutral light gray background, even soft studio light, ${AR.h.img} canvas.\nSubject: ${c.base}.\nLayout: 1) full body standing, left side profile; 2) full body standing, right side profile; 3) front view, facing camera; 4) three-quarter view from his right; 5) lying down with chin on paws; 6) large close-up portrait of the face, facing camera, clearly showing the sealed scarred LEFT eye (on the right side of the image) and the open amber right eye.\nSame dog, same coat color and markings in every view. No collar, no text labels, no watermark.`
+      : isProp
+      ? `Create a PROP REFERENCE SHEET, photorealistic, plain neutral light gray background, even soft studio light, ${AR.h.img} canvas.\nSubject: ${c.base}, about 5 meters long.\nLayout: side view, three-quarter view from the front, top view, and a close-up of the wood texture. No people, no text labels, no watermark.`
+      : `Create a professional CHARACTER REFERENCE SHEET for a live-action film production, photorealistic, on a plain neutral light gray background, even soft studio light, ${AR.h.img} canvas.\nSubject: ${c.base}${c.wear?', '+c.wear:''}.\nLayout: 1) full body front view; 2) full body three-quarter view; 3) full body side profile; 4) full body back view; 5) large close-up portrait of the face, neutral expression; 6) close-up portrait, three-quarter, ${k==='S'?'face hidden in soft white glow':'slight natural expression'}.\nSame person, same clothing and colors in every view. No text labels, no watermark.`;
+    const extra = {
+      A:`\n\nVARIANTES QUE TAMBIÉN NECESITARÁS (adjunta la hoja de Aurelio y pide):\n• "Same man, same face, wearing an open white barber smock over the blue shirt" (barbería).\n• "Same man, completely soaked, shirt clinging to his body, hair wet" (creciente, ep. 4-5).\n• "Same man in a light blue hospital gown" (ep. 6).\n• "Same man aged 76: thinner, hair fully white, deeper wrinkles, same mustache now white" (final del ep. 7).`,
+      N:`\n\nVARIANTES QUE TAMBIÉN NECESITARÁS (adjunta la hoja de Nadie y pide):\n• "Same dog, with a short piece of green nylon fishing cord tied around his neck as a collar" (desde el ep. 2, final).\n• "Same dog with his right hind leg in a wooden splint wrapped in white gauze" (ep. 2).\n• "Same dog completely soaked, with a long deep wound on his left flank" (ep. 4-5).\n• OTRA ORILLA (ep. 7): "Same dog, healthy and glossy, but now with BOTH eyes open and healthy, two amber eyes, no scar, no collar".`,
+      I:`\n\nNOTA: Inés solo aparece en recuerdos (luz suave, más cálida, un poco sobreexpuesta) y en la otra orilla.`,
+      S:`\n\nNOTA: nunca pidas su cara en detalle. La luz sale de ella; el vestido nunca está mojado.`
+    }[k]||'';
+    h += `<div class="card"><h4 style="margin-top:0">${esc(c.name)} <span class="tag">${esc(c.ref)}</span></h4><div style="font-size:13px;color:var(--muted)">${esc(c.es)}</div>${promptBox('img','Gemini · hoja de referencia', sheet + extra)}</div>`;
+  });
+  h += `</div><h3>Plantilla para una pose concreta</h3><div class="card">Cuando necesites una imagen que no esté en la lista de planos, usa esta plantilla y adjunta las hojas de los personajes y el lugar.${promptBox('img','Plantilla de pose', `ATTACHED REFERENCES: Image 1 = [character sheet], Image 2 = [location plate].\nKeep the character exactly as in the reference (same face, age, body, hair, clothing, colors) and the place exactly as in its plate.\nCreate ONE photorealistic cinematic film still in [16:9 / 9:16] format.\nSHOT: [close-up / medium shot / full shot], camera at [eye level / dog eye level 0.5 m / high angle], [35/50/85] mm lens.\nPOSE AND ACTION: [describe exactly the body position, hands, gaze direction and expression].\nLIGHT: [time of day and light source].\nLOOK: ${STYLE}.\nAVOID: text, watermarks, extra people, extra fingers.`)}</div>`;
+  return h;
+}
+
+function renderLocs(){
+  let h = `<h2>Lugares</h2><p class="lead">Placas de referencia de cada lugar, vacías y de día. Genéralas en el formato que vas a usar. Las versiones de noche, lluvia o creciente se piden en cada image-key adjuntando esta placa. La descripción completa de cada lugar está en <code>04_lugares.md</code>.</p><div class="ref-grid">`;
+  Object.entries(LOCS).forEach(([k,l])=>{
+    const p = `Create a LOCATION REFERENCE PLATE for a film production: ${l.base}.\nEmpty of people (only stray dogs allowed outdoors), wide establishing view at eye level, 24mm lens, soft daylight in the late morning, ${AR[ar].img} format.\nLOOK: ${STYLE}.\nAVOID: text other than the painted shop name, watermarks, modern cars, visible brands.`;
+    h += `<div class="card"><h4 style="margin-top:0">${k} · ${esc(l.name)} <span class="tag k">${esc(l.ref)}</span></h4><div style="font-size:13px;color:var(--muted)">${esc(l.es)}</div>${promptBox('img','Gemini · placa de lugar', p)}</div>`;
+  });
+  return h + '</div>';
+}
+
+function renderGuide(){
+  return document.getElementById('tpl-guide').innerHTML;
+}
+function renderHow(){
+  return document.getElementById('tpl-how').innerHTML;
+}
+
+const tabs = [
+  ['how','Cómo usar', renderHow],
+  ['guide','Guía técnica', renderGuide],
+  ['chars','Personajes', renderRefs],
+  ['locs','Lugares', renderLocs],
+  ...EPS.sort((a,b)=>a.n-b.n).map(ep=>['ep'+ep.n, `Ep. ${ep.n}`, ()=>renderEp(ep)])
+];
+let current = localStorage.getItem('pdn-tab') || 'how';
+
+function draw(){
+  document.getElementById('nav').innerHTML = tabs.map(([id,l])=>`<button data-tab="${id}" class="${id===current?'on':''}">${l}</button>`).join('');
+  const t = tabs.find(t=>t[0]===current) || tabs[0];
+  document.getElementById('main').innerHTML = `<section class="on">${t[2]()}</section>`;
+  let all=0, d=0; EPS.forEach(ep=>ep.scenes.forEach(sc=>sc.shots.forEach(s=>{all++; if(done[s.id]) d++;})));
+  document.getElementById('progress').textContent = `${d}/${all} planos hechos`;
+}
+
+document.addEventListener('click', e=>{
+  const tb = e.target.closest('[data-tab]');
+  if(tb){ current = tb.dataset.tab; localStorage.setItem('pdn-tab',current); draw(); window.scrollTo(0,0); return; }
+  const cp = e.target.closest('[data-copy]');
+  if(cp){
+    const txt = cp.closest('.prompt').querySelector('pre').innerText;
+    const ok = ()=>{ cp.textContent='Copiado'; cp.classList.add('ok'); setTimeout(()=>{cp.textContent='Copiar';cp.classList.remove('ok')},1400); };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(txt).then(ok); }
+    else { const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); }
+  }
+});
+document.addEventListener('change', e=>{
+  if(e.target.dataset.done){ const id=e.target.dataset.done; if(e.target.checked) done[id]=1; else delete done[id];
+    localStorage.setItem('pdn-done', JSON.stringify(done)); e.target.closest('.shot').classList.toggle('done', e.target.checked);
+    let all=0,d=0; EPS.forEach(ep=>ep.scenes.forEach(sc=>sc.shots.forEach(s=>{all++; if(done[s.id]) d++;})));
+    document.getElementById('progress').textContent = `${d}/${all} planos hechos`; }
+  if(e.target.id==='ar'){ ar = e.target.value; localStorage.setItem('pdn-ar', ar); draw(); }
+});
+window.addEventListener('DOMContentLoaded', ()=>{ document.getElementById('ar').value = ar; draw(); });
+</script>
+
+<!-- ============================================================ CÓMO USAR -->
+<template id="tpl-how">
+  <h2>Cómo usar esta biblia</h2>
+  <p class="lead">La miniserie tiene 7 episodios, uno por capítulo. Cada plano trae su ficha técnica, el texto del narrador, los diálogos exactos del libro y dos prompts: uno para Gemini, que crea el primer fotograma (image-key), y otro para la IA de video, que anima ese fotograma.</p>
+  <h3>Flujo de trabajo</h3>
+  <ol>
+    <li><b>Hojas de referencia (una sola vez).</b> En la pestaña <i>Personajes</i>, genera en Gemini la hoja de cada personaje y de la canoa. Genera varias, elige la mejor y guárdala con el nombre que indica la etiqueta (por ejemplo, <code>Aurelio character sheet.png</code>). Haz también las variantes de vestuario que se listan debajo.</li>
+    <li><b>Placas de lugares (una sola vez).</b> En la pestaña <i>Lugares</i>, genera cada lugar vacío y de día con el formato que vayas a usar.</li>
+    <li><b>Image-key de cada plano.</b> En Gemini, adjunta las referencias en el orden que indica el plano (personajes primero, lugar al final) y pega el prompt ①. Revisa la cara, el vestuario, el ojo de Nadie y la luz. Si algo falla, pide la corrección en el mismo chat ("keep everything, but…") en vez de empezar de cero.</li>
+    <li><b>Video.</b> En tu IA de video (Veo, Kling, Runway, Hailuo…), usa el modo <i>imagen a video / primer fotograma</i>, adjunta la image-key y pega el prompt ②. Genera 2 o 3 versiones y quédate con la mejor.</li>
+    <li><b>Narración.</b> Abre en cada episodio el <i>Guion de narración</i> y graba toda la voz en off de una vez con la misma voz (con TTS como ElevenLabs o con un locutor).</li>
+    <li><b>Montaje.</b> Monta los planos en orden, recórtalos a la duración indicada y aplica la transición de salida de cada ficha. Luego pon la narración, la música y los títulos.</li>
+    <li>Marca <b>Hecho</b> en cada plano. El progreso queda guardado en este navegador.</li>
+  </ol>
+  <h3>Sobre los prompts</h3>
+  <ul>
+    <li>Están en <b>inglés</b> porque los modelos de imagen y video lo siguen con más precisión. Los <b>diálogos van en español</b>, textuales del libro, con acento costeño.</li>
+    <li>El selector <b>Formato</b> de arriba cambia todos los prompts entre 16:9 y 9:16. Elige uno antes de empezar y no lo cambies a mitad de la serie.</li>
+    <li>El prompt de video pide 8 segundos porque es la duración nativa de Veo. Si tu herramienta genera clips de 5 o 10 segundos, usa el más cercano y recorta en el montaje a la duración del plano.</li>
+    <li>Los prompts de video dicen <i>No music. No narrator voice.</i> La música y el narrador se ponen en el montaje para controlar el ritmo. El sonido ambiente (lluvia, radio, motos) sí lo genera la IA.</li>
+    <li>Si tu herramienta de video no genera voz, borra el bloque DIALOGUE del prompt y dobla los diálogos aparte con la voz de cada personaje.</li>
+  </ul>
+  <h3>Nombres de archivo recomendados</h3>
+  <div class="card" style="font-family:var(--mono);font-size:13px">
+    refs/personajes/Aurelio character sheet.png<br>
+    refs/lugares/L2 Barbershop interior location plate.png<br>
+    ep1/keys/1.06_key.png &nbsp;→&nbsp; ep1/video/1.06_v2.mp4<br>
+    audio/narracion/ep1_narracion.wav
+  </div>
+</template>
+
+<!-- ============================================================ GUÍA TÉCNICA -->
+<template id="tpl-guide">
+  <h2>Guía técnica de la miniserie</h2>
+  <p class="lead">Estas reglas valen para los 7 episodios. Los planos ya las aplican; sirven para crear planos nuevos sin perder el estilo.</p>
+
+  <h3>Formato</h3>
+  <table>
+    <tr><th>Elemento</th><th>Decisión</th></tr>
+    <tr><td>Episodios</td><td>7, uno por capítulo. Entre 2 y 3:30 min cada uno: unos 18 min de planos (212 en total), más cabeceras, "Anteriormente" y créditos, para alrededor de 20 min.</td></tr>
+    <tr><td>Imagen</td><td>16:9 a 1920×1080 para YouTube, o 9:16 a 1080×1920 para redes. 24 fps. Elige uno con el selector de arriba.</td></tr>
+    <tr><td>Estructura del episodio</td><td>Del episodio 2 en adelante, un "Anteriormente" de 10-15 s con 3-4 planos ya generados del episodio anterior. Luego un gancho de 1-2 planos, la cabecera <i>El perro de Nadie</i> (5 s), las escenas y un cierre con fundido a negro. Los créditos van sobre negro (5 s).</td></tr>
+    <tr><td>Narrador</td><td>Voz femenina mayor, costeña, cálida y pausada, como alguien que cuenta algo que vio (sugerencia: la propia Prisca, años después, sin que se diga nunca). Habla en pasado, sin dramatizar. La alternativa es un narrador masculino neutro.</td></tr>
+    <tr><td>Diálogos</td><td>Textuales del libro, en español costeño. Por regla, cada réplica tiene su propio plano. Los intercambios muy cortos (dos frases seguidas) van en un plano a dos.</td></tr>
+    <tr><td>Música</td><td>Va en el montaje, nunca en la IA. Guitarra sola y gaita suave, con mucho silencio. Nada de vallenato alegre. Un motivo de tres notas para el "tun, tun, tun" de la cola.</td></tr>
+  </table>
+
+  <h3>Duración de los planos</h3>
+  <table>
+    <tr><th>Tipo de plano</th><th>Duración</th><th>Cuándo</th></tr>
+    <tr><td>Plano general de ubicación</td><td>5-8 s</td><td>Al entrar a un lugar nuevo o al cambiar de hora del día.</td></tr>
+    <tr><td>Plano con narración</td><td>5-8 s</td><td>El plano dura lo que dure la frase del narrador, más 1 s de aire.</td></tr>
+    <tr><td>Plano de diálogo</td><td>3-5 s</td><td>Una réplica por plano. Deja 0,5 s antes y después de la frase.</td></tr>
+    <tr><td>Primer plano de reacción</td><td>2-4 s</td><td>Después de una frase importante, para ver quién la recibe.</td></tr>
+    <tr><td>Inserto (detalle)</td><td>2-4 s</td><td>Objetos con significado: el plato, la manguera, las navajas, la cuerda, las pastillas.</td></tr>
+    <tr><td>Plano contemplativo</td><td>7-8 s</td><td>Cierres de escena, el río, el umbral vacío.</td></tr>
+  </table>
+  <p>El ritmo medio es de unos 5 s por plano. Las escenas de la creciente (ep. 4) se cortan más rápido, a 2-4 s. Las escenas de la Señora (ep. 5) y de la otra orilla (ep. 7) se cortan más lento, a 6-8 s.</p>
+
+  <h3>Tamaños de plano y cuándo usarlos</h3>
+  <table>
+    <tr><th>Plano</th><th>Uso en esta serie</th></tr>
+    <tr><td>Plano general (PG)</td><td>Ubicar: el pueblo, el río, la calle, la creciente.</td></tr>
+    <tr><td>Plano entero (PE)</td><td>Cuerpo y espacio: Aurelio con la manguera y Nadie en el umbral.</td></tr>
+    <tr><td>Plano medio (PM) y medio corto (PMC)</td><td>Conversaciones en la barbería, Prisca en su mesa.</td></tr>
+    <tr><td>Primer plano (PP)</td><td>Solo en momentos emocionales: el ojo de Nadie, Aurelio cuando dice el nombre de Inés, la despedida.</td></tr>
+    <tr><td>Primerísimo primer plano (PPP)</td><td>Reservado: el ojo bueno de Nadie, la cola que golpea, las lágrimas del ep. 6. Si se usa mucho, pierde fuerza.</td></tr>
+    <tr><td>Inserto (PD)</td><td>Los objetos que cuentan la historia sin palabras.</td></tr>
+  </table>
+
+  <h3>Altura de cámara: el punto de vista cuenta la historia</h3>
+  <table>
+    <tr><th>Altura</th><th>Significado</th></tr>
+    <tr><td>Altura de perro (0,5 m)</td><td>El mundo de Nadie. Todos sus planos van a su altura, nunca desde arriba (salvo cuando está herido en el ep. 4).</td></tr>
+    <tr><td>Contrapicado leve sobre Aurelio</td><td>Ep. 1 y 2: Aurelio se ve duro y distante.</td></tr>
+    <tr><td>Altura de ojos sobre Aurelio</td><td>Desde el ep. 3, cuando se ablanda.</td></tr>
+    <tr><td>Picado</td><td>Vulnerabilidad: Aurelio en el agua y en la cama del hospital.</td></tr>
+    <tr><td>Contrapicado sobre la Señora</td><td>Siempre visto desde Aurelio, que está en el suelo.</td></tr>
+    <tr><td>Dron</td><td>Solo al principio del ep. 1, en la creciente (ep. 4) y en el cruce del río (ep. 7).</td></tr>
+  </table>
+
+  <h3>Lentes</h3>
+  <p>24 mm para generales y espacios cerrados; 35 mm para planos enteros y medios; 50 mm para conversaciones; 85 mm para primeros planos; 100 mm macro para insertos. Cuanto más íntimo el momento, más largo el lente.</p>
+
+  <h3>Movimiento de cámara</h3>
+  <ul>
+    <li>Por defecto, cámara <b>fija</b>. La quietud es parte del tono.</li>
+    <li><b>Travelling in lento</b> cuando un personaje entiende algo.</li>
+    <li><b>Cámara en mano sutil</b> en escenas íntimas; <b>agitada</b> solo en la creciente.</li>
+    <li>Un solo movimiento por plano. Las IAs de video fallan cuando se les piden dos.</li>
+  </ul>
+
+  <h3>Transiciones</h3>
+  <table>
+    <tr><th>Transición</th><th>Uso</th></tr>
+    <tr><td>Corte directo</td><td>Por defecto, en la gran mayoría de los planos.</td></tr>
+    <tr><td>Match cut</td><td>Para los motivos: el plato de peltre lleno pasa a vacío; el umbral con Nadie pasa a vacío; la raíz del mango en el pueblo pasa a la de la otra orilla.</td></tr>
+    <tr><td>Disolvencia</td><td>Paso del tiempo y recuerdos de Inés.</td></tr>
+    <tr><td>J-cut / L-cut</td><td>En diálogos y para que la narración entre antes de la imagen.</td></tr>
+    <tr><td>Corte en seco sobre un sonido</td><td>El golpe de la moto (ep. 2) y el corazón que se apaga (ep. 4).</td></tr>
+    <tr><td>Fundido a negro</td><td>Al final de cada episodio.</td></tr>
+    <tr><td>Fundido a blanco</td><td>Solo dos veces: cuando Aurelio cierra los ojos (ep. 5) y al final de la serie (ep. 7).</td></tr>
+  </table>
+
+  <h3>Reglas de lenguaje</h3>
+  <ul>
+    <li><b>Regla de los 180°:</b> en las conversaciones de la barbería, Aurelio siempre a la izquierda del cuadro y el cliente a la derecha. En la calle, la barbería a la izquierda y Prisca a la derecha.</li>
+    <li><b>Dirección de miradas:</b> Nadie siempre mira hacia la calle, con el lomo contra la puerta.</li>
+    <li><b>Progresión:</b> general → medio → primer plano en cada escena; se vuelve al general para cerrar.</li>
+    <li><b>El tun, tun, tun:</b> cada vez que la cola golpea tres veces, va en inserto a ras de suelo, con el mismo encuadre en toda la serie.</li>
+  </ul>
+
+  <h3>Motivos visuales</h3>
+  <table>
+    <tr><th>Motivo</th><th>Episodios</th><th>Encuadre fijo</th></tr>
+    <tr><td>La manguera</td><td>1, 2, 7</td><td>Inserto de la mano en la llave, 100 mm.</td></tr>
+    <tr><td>El plato de peltre</td><td>1, 2, 4, 6, 7</td><td>Cenital, siempre centrado.</td></tr>
+    <tr><td>El umbral</td><td>1, 3, 6, 7</td><td>Plano entero frontal a altura de perro, con la puerta de fondo.</td></tr>
+    <tr><td>La raíz del mango</td><td>3, 6, 7</td><td>Mismo plano en el pueblo y en la otra orilla.</td></tr>
+    <tr><td>La cola: tun, tun, tun</td><td>2, 3, 5, 7</td><td>Inserto a ras de suelo, 100 mm.</td></tr>
+    <tr><td>La cuerda de pescar</td><td>3, 4, 5, 6, 7</td><td>Verde, siempre en el cuello de Nadie o en el bolsillo izquierdo de Aurelio.</td></tr>
+  </table>
+
+  <h3>Continuidad</h3>
+  <table>
+    <tr><th>Elemento</th><th>Regla</th></tr>
+    <tr><td>Ojo de Nadie</td><td>Falta el izquierdo: a la derecha de la imagen cuando mira a cámara. Nunca voltear en espejo.</td></tr>
+    <tr><td>Pata de Nadie</td><td>Trasera derecha: tablilla en el ep. 2; después, una cojera muy leve.</td></tr>
+    <tr><td>Collar</td><td>Ninguno hasta el final del ep. 2. Desde ahí, cuerda de pescar verde. En el ep. 6 aparece desatada en la raíz. En la otra orilla, sin collar.</td></tr>
+    <tr><td>Herida</td><td>Flanco izquierdo, solo en los ep. 4 y 5.</td></tr>
+    <tr><td>Camisa de Aurelio</td><td>Azul claro con bolsillo izquierdo. La bata blanca, solo cuando corta el pelo. Bata de hospital en el ep. 6.</td></tr>
+    <tr><td>Edad de Aurelio</td><td>67 años en los ep. 1-6. En el ep. 7 envejece hasta los 76: pelo totalmente blanco y más delgado.</td></tr>
+    <tr><td>Raya del agua</td><td>Después de la creciente, marrón y a la altura del espejo de la barbería, en todas las paredes.</td></tr>
+  </table>
+</template>
+</body>
+</html>
